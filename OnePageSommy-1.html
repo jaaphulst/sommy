@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html>
+  
+    <body>
+		<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/js-confetti@latest/dist/js-confetti.browser.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
+		<script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.js"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+        <style>
+			:root {
+			  --timer_color: #6CA42F;
+			}
+
+
+
+			@font-face {
+    			font-family: firstFont;
+    			src: url(WickedMouse-aGoK.ttf);
+			}
+
+            body {
+				font-family: firstFont, sans-serif;
+                background: #5e0ba8;
+            }
+        
+			table {
+				width: 100%;
+				margin: 0px;
+			}
+			
+			td {
+				padding: 0px 0px 0px 0px;
+				text-align: center;
+			}
+			
+
+			.divHint {
+				margin-top: 10px;
+				display: flex;
+				align-items: center;
+				height: 160px;
+			}
+			
+			.divCenter { 
+                text-align: center; 
+            }
+
+            .divMiddle {
+                justify-content: center;
+				align-items: center;
+            }
+
+			.divVisible { visibility: visible; }
+			.divUnvisible { visibility: hidden; }
+			.divDisplay { display: block; }
+			.divDisplayNone { display: none; }
+			.box30 { width: 30px; height: 30px; padding-right: 5px; }
+			.box50 { width: 50px; height: 50px; padding-right: 5px; }
+			.box100 { width: 100px; height: 100px; }
+			.margin20 { margin-left: 20%; margin-right: 20%; }
+			.margin35 {	margin-left: 35%; margin-right: 35%; }
+			.marginBalls { margin-right: 12px; margin-left: 12px; }
+			.height100 { height: 100px; }
+			.height80 { height: 80px; }
+			.w100 { width: 100%; }
+			.w50 { width: 50%; }
+			.w25 { width: 25%; }
+			.alignLeft { text-align: left; }
+			.alignRight { text-align: right; }
+			.alignCenter { text-align: center; }
+			.top5 { margin-top: 5px; }
+			.top10 { margin-top: 10px; }
+			.top25 { margin-top: 25px; }
+			.top50 { margin-top: 50px; }
+			.top100 {margin-top: 100px; }
+			.top250 {margin-top: 250px; }
+
+			.endButton {
+				width: 100px;
+				height: 50px;
+				margin-top: 5px;
+				margin-bottom: 5px;
+				margin-right: 10px;
+				padding-left: 70px;
+				padding-top: 18px;
+				border-radius: 16px;
+				color: #5e0ba8;
+			}
+			
+			.endButtonPurple {
+				position: fixed;
+				top: 80%;
+				left: calc(50% - 100px);
+				width: 100px;
+				background: white;
+				border: 2px solid #360660;
+				box-shadow: 0px 4px 0px #360660;
+				&:hover {
+					background: #C285F7;
+					color: white;
+				}
+				&:active {
+					box-shadow: none;
+					transform: translateY(4px);
+				}
+			}
+
+			.scorecard {
+				position: absolute;
+				left: 50%;
+                transform: translateX(-50%);
+				margin-top: 5px;
+				top: 400px;
+				font-size: 42px;
+				color: #5e0ba8;
+				width: 28%;
+				height: 73px;
+				background: white;
+				border-radius: 16px;
+			}
+			
+			.divOfProgressAtEnd {
+				position: absolute;
+				left: 50%;
+                transform: translateX(-47%);
+				margin-top: 175px;
+				top: 50px;
+				width: 650px;            
+			}
+			
+			
+			.divStartPage,
+			.divLevelsPage,
+			.divQuestionPage,
+			.divEndPage
+			{
+				position: relative;
+			}
+			
+			.logoStart {
+				margin-left: calc(50% - 954px/2);
+				margin-top: 15%;
+				margin-bottom: 50px;
+				width: 955px;
+				height: 175px;
+			}
+			
+			.logoLevels,
+			.logoEnd
+			{
+				margin-left: calc(50% - 382px/2);
+				margin-top: 50px;
+				margin-bottom: 20px;
+				width: 382px;
+				height: 120px;
+			}
+						
+			.star_start1 { position: fixed; left: 70%; top:15%; width: 80px; height: 80px; }
+			.star_start2 { position: fixed; left: 72%; top:25%; width: 58px; height: 58px; }
+			.star_level1 { position: fixed; left: 73%; top:62%; width: 80px; height: 80px; }
+			.star_level2 { position: fixed; left: 75%; top:72%; width: 58px; height: 58px; }
+			.blink_star1 { position: fixed; left: 66%; top:25%; width: 80px; height: 80px; }
+			.blink_star2 { position: fixed; left: 70%; top:35%; width: 58px; height: 58px; }
+			.diploma_End { position: absolute; 
+			left: 50%; top:600px; 
+            transform: translateX(-50%);
+			}
+
+			.startButton {
+				box-sizing: border-box;
+				display: flex;
+				flex-direction: row;
+				justify-content: center;
+				align-items: center;
+				padding: 20px;
+				gap: 20px;
+				position: absolute;
+				width: 229px;
+				height: 120px;
+				left: calc(50% - 229px/2 - 0.5px);
+				background: white;
+				border: 4px solid #360660;
+				box-shadow: 0px 8px 0px #360660;
+				border-radius: 16px;
+				&:active {
+				  box-shadow: none;
+				  transform: translateY(4px);
+				}
+				&:hover {
+					background: #EBD1FB;
+				}
+			}
+
+		
+			.titleQuestion {
+				font-style: normal;
+				font-size: 36px;
+				line-height: 33px;
+				color: #C285F7;
+				text-align: center;
+				margin-top: 50px;
+				margin-bottom: 50px;
+			}
+
+			.titleLevel {
+				font-size: 35px;
+				color: #C285F7;
+				text-align: left;
+				margin-top: 100px;
+				width: 80%;
+				letter-spacing: 2px;
+			}
+
+			.bigNumber {
+				font-style: normal;
+				font-size: 95px;
+				color: white;
+				height-max: 100px;
+			}
+			
+			.numberCard {
+				justify-content: center;
+				padding-left: 40px;
+				padding-right: 40px;
+				padding-top: 5px;
+				padding-bottom: 5px;
+                /* margin: 25px; */
+				/* margin-left: 25px; */
+				/* margin-right: 25px; */
+				border-radius: 16px;
+				font-size: 60px;
+				color: #5e0ba8;
+				height: 100px;
+				height-max: 100px;
+				width: 100px;
+				flex: 0 1 auto;
+			}
+		
+			
+			
+			.numberCardWhite {
+				background: #FFFFFF;
+				border: 4px solid #2D1356 ;
+				box-shadow: 0px 4px 0px #2D1356;
+				color: #2D1356;
+				&:hover {
+					background: #EBD1FB;;
+				}
+				&:active {
+					box-shadow: none;
+					transform: translateY(4px);
+				}
+			}
+
+			.numberCardGreen {
+				color: #6CA42F;
+				background: #DFFEBF;
+				border: 4px solid #6CA42F;
+				box-shadow: 0px 4px 0px #6CA42F;
+			}
+
+			.numberCardOrange {
+				color: #FD4D50;
+				background: #FEC1C2;
+				border: 4px solid #FD4D50;
+				box-shadow: 0px 4px 0px #FD4D50;
+			}
+
+			.numberCardGrey {
+				color: darkgrey;
+				background: lightgrey;
+				border: 4px solid darkgrey;
+				box-shadow: 0px 4px 0px darkgrey;
+			}
+			
+			.numberTop {
+				border-bottom: 10px solid #5e0ba8;
+				border-radius: 10px;
+			}
+
+			.numberLeft {
+				border-right: 10px solid #5e0ba8;
+				border-radius: 5px;
+			}
+			
+			.bottomLine {
+				border: 10px solid #C285F7;
+				border-radius: 10px;
+			}
+			
+			.buttonBottomLine {
+				border: 3px solid #C285F7;
+				border-radius: 3px;
+			}
+
+			.middleLine {
+				border-left: 20px solid #C285F7;
+				position: relative;
+				left: 0%;
+				margin-left: -10px;
+				height: 150px; 
+				border-radius: 10px;
+				top: -15px;
+			}
+
+			.buttonMiddleLine {
+				border-left: 6px solid #C285F7;
+				position: relative;
+				left: 0%;
+				margin-right: 55px;
+				height: 10px; 
+				border-radius: 3px;
+				top: -8px;
+			}
+			
+			.divLevelsTable {
+				display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+			.tableLevel {
+				table-layout: fixed; 
+                width: 700px;
+				align-content: center;          
+			}
+			
+			.columnLevel1 {
+				width: 80px;
+				overflow: hidden;
+			}
+
+			.levelCell {
+				border: 5px solid red;
+			}
+						
+			.levelButton {
+				background: white;
+				font-size: 30px;
+				margin: 20px;
+                width: 140px;
+				border: 4px solid #2D1356;
+				justify-content: center;
+				border-radius: 25px;
+				padding: 15px;
+				box-shadow: 0px 8px 0px #2D1356;
+				&:hover {
+					background: #EBD1FB;
+				}
+				&:active {
+					box-shadow: none;
+					transform: translateY(8px);
+				}
+			}
+
+			.rotatedButton {
+				transform: scale(1.2) rotate(-5deg) translateY(15px) translateX(30px);
+				&:active {
+					box-shadow: none;
+					transform: scale(1.2) rotate(-5deg) translateY(23px) translateX(30px);
+				}
+			}
+
+			#divLottieStars {
+				position: relative;
+				left: -40px;
+				top: -150px;
+				z-index: 10;
+			}
+				
+			.popupcontainer {
+				position: relative;
+				width: 90%;
+
+            }
+                
+            .screencenter {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+			.gpttoleftA {
+                position: absolute;
+                left: 50%;
+				transform: translateX(-50%) translateX(-150px) ;
+
+            }
+
+			.gpttoleftB {
+				position: absolute;
+                left: 50%;
+				transform: translateX(-50%) translateX(-150px) translateY(60px);
+
+            }
+
+			.gpttorightA {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+				transform: translateX(0px);
+            }
+
+			.gpttorightB {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+				transform: translateX(0px);
+				transform: translateY(60px);
+
+            }
+
+			.centertweak {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-47%);
+            }
+
+			.timer {
+				margin-left: 35%;
+				margin-right: 35%;
+				margin-top: 100px;
+				margin-bottom: 25px;
+				height: 20px;
+				position: relative;
+				background: #360660;
+				border-radius: 25px;
+				padding: 5px;
+			}
+
+			.timer > span {
+				display: block;
+				height: 100%;
+				border-top-right-radius: 8px;
+				border-bottom-right-radius: 8px;
+				border-top-left-radius: 20px;
+				border-bottom-left-radius: 20px;
+				background-color: var(--timer_color);
+				position: relative;
+			}
+			
+			.music {
+				position: absolute;
+			}
+		</style>
+	
+		<audio id="soundStart"><source src="soundStart.mp3" type="audio/mp3"></audio>
+		<audio id="soundGood"><source src="soundGood.wav" type="audio/wav"></audio>
+		<audio id="soundError"><source src="soundError.mp3" type="audio/mp3"></audio>
+		<audio id="soundLevel3"><source src="soundLevel3.mp3" type="audio/mp3"></audio>
+		<audio id="soundLevel5"><source src="soundLevel5.mp3" type="audio/mp3"></audio>
+		<audio id="soundLevel8"><source src="soundLevel8.wav" type="audio/wav"></audio>
+		<audio id="soundLevel99"><source src="soundLevel99.mp3" type="audio/mp3"></audio>
+		
+		<svg style="display: none">
+			<symbol id="logo" viewbox="0 0 381 100">
+				<g clip-path="url(#clip0_165_690)">
+				<path d="M8.2251 37.0165C8.70979 38.3593 9.2973 39.6438 9.97294 40.8553L8.2251 37.0165Z" fill="#2D1356"/>
+				<path d="M376.52 12.2902L363.903 9.98394L344.09 6.34944L338.288 5.2985L335.086 10.2175L333.705 12.3632L332.604 10.378L329.96 5.60502L300.776 7.86746L300.467 6.21807L293.27 6.07211L273.985 5.72179L269.168 5.61962L266.494 9.58984L265.114 11.6479L264.071 9.50226L261.559 4.37892L255.816 4.58327L233.917 5.37148L226.705 5.61962L225.53 12.6989L222.226 32.696L220.228 21.4713L218.906 14.0126L214.426 4.29134L206.803 4.52489L184.889 5.19632L180.498 5.34229L177.971 8.90381L175.298 12.6551L171.259 7.95504L168.542 4.78762L164.371 4.8752L146.54 5.24011L139.504 5.38608L138.094 12.2464L135.509 24.8577C128.576 11.8961 115.431 2.8317 101.125 1.85374C100.068 1.78076 99.0101 1.75157 97.9819 1.75157C85.7911 1.75157 76.8169 6.67056 70.4718 13.3265C70.0458 12.9324 69.2968 12.3048 67.6811 11.0933C61.3801 6.33484 51.5393 0 39.0694 0C36.4256 0 33.7524 0.291928 31.0939 0.846592C19.2997 3.34258 11.0746 10.8889 7.91669 22.1136C6.31573 27.8208 6.7123 32.7397 8.22513 37.0019L9.97298 40.8553L13.454 48.5768V48.5477C14.2618 50.3868 15.2899 52.08 16.4209 53.671L5.56665 66.618L0 73.2594L4.47976 82.966L11.0746 88.5856C11.5005 88.9505 12.7049 89.9139 14.9815 91.2276C22.0757 95.3291 29.9189 99.2118 39.1869 99.854L39.701 99.8978C40.1857 99.927 40.6704 99.9562 41.1551 99.9708C41.6691 100 42.1832 100 42.6973 100C56.2687 100 67.593 93.9133 73.145 83.871C79.5635 91.2713 88.3908 96.4093 98.5254 97.8835C100.611 98.19 102.726 98.3506 104.797 98.3506C113.507 98.3506 121.717 95.6211 128.474 90.6583L127.299 96.3947L137.419 97.0077L161.374 98.4674L169.379 98.9637L170.613 91.0816L171.597 84.8343L172.889 84.8927L186.593 85.4912L186.813 87.1114L191.293 96.818L217.834 94.7307L217.599 97.6208L227.719 97.8689L251.733 98.4382L259.444 98.6133L260.649 91.0524L261.603 85.0387L273.089 85.6225L273.618 88.6148L278.098 98.336L285.956 97.8543L309.911 96.3947L318.401 95.8692L322.293 96.2779L344.618 98.6279L353.637 99.5767L354.327 90.5853L356.56 61.7428L374.317 32.8711L381 21.9968L376.52 12.2902ZM125.007 67.8003C124.376 68.6177 123.7 69.4059 122.995 70.1649C117.326 76.1641 109.394 79.8716 100.317 79.8716C98.6869 79.8716 97.0272 79.7548 95.3234 79.5066C89.3015 78.6309 83.7936 76.0911 79.2551 72.3252C79.2257 72.3106 79.211 72.2814 79.1816 72.2668C78.2563 71.4932 77.375 70.6758 76.5378 69.8146C76.1706 69.4351 75.8328 69.0556 75.495 68.6761C75.2894 68.4717 75.1131 68.2528 74.9369 68.0339C74.085 67.0267 73.2771 65.9612 72.5574 64.8518C72.2784 64.4577 72.0287 64.049 71.779 63.6403C71.4705 63.1295 71.1768 62.6186 70.8977 62.1077C70.839 62.0055 70.7949 61.918 70.7508 61.8304C70.4571 61.2903 70.1927 60.7357 69.9283 60.181C69.6786 59.6555 69.4436 59.1155 69.2233 58.5754C69.1352 58.371 69.0618 58.1667 68.9883 57.9769C68.7974 57.5099 68.6211 57.0282 68.4596 56.5465C68.4449 56.4881 68.4302 56.4443 68.4155 56.3859C68.2539 55.9334 68.1071 55.4664 67.9749 54.9847C67.9014 54.7657 67.8427 54.5322 67.7839 54.3132C67.6224 53.744 67.4755 53.1747 67.358 52.5909C67.2258 52.0216 67.1083 51.4523 67.0202 50.8831C67.0055 50.8539 67.0055 50.8101 67.0055 50.7809C66.9614 50.5474 66.9173 50.3138 66.9027 50.0803C66.8145 49.6278 66.7558 49.1607 66.7117 48.679C66.6823 48.5331 66.6677 48.4017 66.6677 48.2557C66.5942 47.7011 66.5502 47.1172 66.5208 46.5479C66.5208 46.475 66.5061 46.402 66.5061 46.329C66.462 45.643 66.4473 44.9569 66.4473 44.2709C66.4473 43.7892 66.462 43.3075 66.4767 42.8259C66.4767 42.1836 66.5648 41.4392 66.6823 40.6072C66.7117 40.3299 66.7558 40.0233 66.8145 39.7168C66.8439 39.4979 66.888 39.2789 66.932 39.06C67.0055 38.6951 67.0789 38.3156 67.167 37.9361C67.4167 36.7829 67.7545 35.5569 68.1658 34.2724C68.2833 33.9075 68.4008 33.5425 68.533 33.1776C68.5771 33.0609 68.6211 32.9295 68.6652 32.7981C68.8121 32.4186 68.9443 32.0391 69.1058 31.6596C69.2821 31.2071 69.473 30.7546 69.664 30.3167C69.8549 29.8643 70.0605 29.4118 70.2808 28.9593C70.4571 28.5798 70.648 28.2003 70.839 27.8208C71.3384 26.8428 71.8965 25.8502 72.5134 24.8869C73.0421 24.0549 73.6003 23.2229 74.2172 22.4201C74.5697 21.9384 74.9515 21.4421 75.3481 20.975C75.7006 20.5517 76.0678 20.143 76.435 19.7343C79.8572 16.0415 84.3223 12.9908 90.0212 11.502C90.4912 11.3706 90.9759 11.2538 91.4753 11.1517C93.4875 10.743 95.6466 10.5094 97.9672 10.5094C98.8044 10.5094 99.6269 10.5386 100.494 10.597C102.579 10.743 104.65 11.1079 106.648 11.6625C107.676 11.9545 108.704 12.3048 109.703 12.6989C110.041 12.8302 110.378 12.9616 110.702 13.1076C111.025 13.2535 111.362 13.3995 111.686 13.5601C112.009 13.706 112.332 13.8666 112.655 14.0417C112.978 14.2023 113.287 14.3775 113.61 14.5526C114.388 14.9905 115.167 15.4576 115.916 15.9539C116.4 16.275 116.9 16.6253 117.37 16.9756C118.457 17.7638 119.499 18.6396 120.484 19.5738C125.081 23.8505 128.621 29.3972 130.442 35.659C133.996 47.8616 131.411 59.5242 124.993 67.8003H125.007ZM112.714 44.0812C112.302 38.9286 109.056 34.3308 103.798 32.2727C102.065 31.6012 100.361 31.2655 98.7457 31.2655C94.0309 31.2655 90.0212 34.0534 87.9355 39.1184C85.2183 45.6868 87.3627 52.8244 92.7825 56.5611C93.5609 57.1012 94.3981 57.5682 95.3087 57.9477C96.895 58.6192 98.5254 58.9403 100.112 58.9403C100.714 58.9403 101.316 58.8965 101.904 58.7943H101.918C102.52 58.7068 103.093 58.5754 103.666 58.3856C104.812 58.0207 105.899 57.4807 106.912 56.78C107.411 56.4297 107.896 56.0502 108.337 55.6123C108.337 55.5977 108.366 55.5977 108.381 55.5831C109.732 54.2986 110.848 52.693 111.627 50.7809C112.537 48.5623 112.875 46.2998 112.714 44.1395V44.0812Z" fill="#2D1356"/>
+				<path d="M130.456 35.6591C128.635 29.3972 125.095 23.8506 120.498 19.5738C119.514 18.6397 118.471 17.7639 117.384 16.9757C116.914 16.6254 116.415 16.275 115.93 15.9539C115.181 15.4576 114.403 14.9906 113.624 14.5527C113.301 14.3775 112.993 14.2024 112.67 14.0418C112.346 13.8666 112.023 13.7061 111.7 13.5601C111.377 13.3995 111.039 13.2536 110.716 13.1076C110.393 12.9617 110.055 12.8303 109.717 12.6989C108.719 12.3048 107.69 11.9545 106.662 11.6626C104.665 11.1079 102.594 10.743 100.508 10.597C99.6415 10.5387 98.819 10.5095 97.9818 10.5095C95.6611 10.5095 93.502 10.743 91.4898 11.1517C90.9904 11.2539 90.5057 11.3706 90.0357 11.502C84.3369 12.9909 79.8718 16.0415 76.4496 19.7344C76.0824 20.1431 75.7152 20.5518 75.3627 20.9751C74.9661 21.4422 74.5842 21.9384 74.2317 22.4201C73.6148 23.2229 73.0567 24.0549 72.528 24.8869C71.9111 25.8503 71.3529 26.8428 70.8536 27.8208C70.6626 28.2003 70.4717 28.5798 70.2954 28.9593C70.0751 29.4118 69.8695 29.8643 69.6785 30.3168C69.4876 30.7547 69.2966 31.2072 69.1204 31.6597C68.9588 32.0392 68.8266 32.4187 68.6798 32.7982C68.6357 32.9295 68.5916 33.0609 68.5476 33.1777C68.4154 33.5426 68.2979 33.9075 68.1804 34.2724C67.7691 35.5569 67.4313 36.783 67.1816 37.9361C67.0935 38.3156 67.0201 38.6951 66.9466 39.06C66.9025 39.279 66.8585 39.4979 66.8291 39.7169C66.7704 40.0234 66.7263 40.3299 66.6969 40.6073C66.5794 41.4392 66.506 42.1837 66.4913 42.8259C66.4766 43.3076 66.4619 43.7893 66.4619 44.271C66.4619 44.957 66.4766 45.643 66.5207 46.329C66.5207 46.402 66.5354 46.475 66.5354 46.548C66.5647 47.1173 66.6088 47.7011 66.6822 48.2558C66.6822 48.4017 66.6822 48.5331 66.7263 48.6791C66.7704 49.1607 66.8291 49.6278 66.9172 50.0803C66.9319 50.3139 66.976 50.5474 67.02 50.781C67.02 50.8101 67.02 50.8539 67.0347 50.8831C67.1229 51.4524 67.2404 52.0216 67.3726 52.5909C67.4901 53.1748 67.6369 53.744 67.7985 54.3133C67.8572 54.5322 67.916 54.7658 67.9894 54.9847C68.1216 55.4664 68.2685 55.9335 68.4301 56.386C68.4301 56.4444 68.4594 56.4881 68.4741 56.5465C68.6357 57.0282 68.812 57.5099 69.0029 57.977C69.0763 58.1667 69.1498 58.3711 69.2379 58.5754C69.4582 59.1155 69.6932 59.6556 69.9429 60.181C70.2073 60.7357 70.4717 61.2904 70.7654 61.8304C70.8095 61.918 70.8535 62.0056 70.9123 62.1078C71.1914 62.6186 71.4851 63.1295 71.7936 63.6404C72.0433 64.0491 72.2929 64.4578 72.572 64.8519C73.2917 65.9612 74.0995 67.0268 74.9514 68.0339C75.1277 68.2529 75.3039 68.4718 75.5096 68.6761C75.8474 69.0557 76.1852 69.4352 76.5524 69.8147C77.3896 70.6759 78.2709 71.4933 79.1962 72.2669C79.2256 72.2669 79.2403 72.3107 79.2696 72.3252C83.8081 76.0911 89.316 78.6309 95.338 79.5067C97.0418 79.7548 98.7015 79.8716 100.332 79.8716C109.409 79.8716 117.34 76.1641 123.01 70.165C123.715 69.406 124.39 68.6178 125.022 67.8004C131.44 59.5242 134.026 47.8617 130.471 35.6591H130.456ZM87.9354 39.1184C90.021 34.0535 94.0308 31.2656 98.7456 31.2656C100.361 31.2656 102.065 31.6013 103.798 32.2727C109.056 34.3308 112.302 38.9287 112.714 44.0812V44.1396C112.875 46.2999 112.537 48.5623 111.627 50.781C110.848 52.6931 109.732 54.2987 108.381 55.5686C108.381 55.5686 108.351 55.5978 108.337 55.6124C107.896 56.0503 107.411 56.4298 106.912 56.7801C105.898 57.4807 104.812 58.0208 103.666 58.3857C103.093 58.5754 102.52 58.7068 101.918 58.7944H101.903C101.316 58.8966 100.714 58.9403 100.112 58.9403C98.5253 58.9403 96.8949 58.6192 95.3086 57.9478C94.398 57.5683 93.5608 57.1012 92.7823 56.5611C87.3626 52.8244 85.2182 45.6868 87.9354 39.1184Z" fill="white"/>
+				<path d="M218.289 76.1495L194.524 78.1638L191.396 54.5906L184.184 67.0997L168.792 66.4283L161.624 53.3645L157.423 80.0176L133.482 78.5579L146.51 15.0489L146.731 13.998L164.547 13.6331L165.428 14.6694L175.944 26.9012L179.455 21.9822L185.168 13.9542L207.068 13.2828L207.259 14.3629L218.289 76.1495Z" fill="white"/>
+				<path d="M304.888 77.9302L280.932 79.3899L276.746 55.6561L271.033 67.2603L255.64 66.4721L251.366 55.4372L247.459 79.9737L223.445 79.3899L234.034 15.2387L234.225 14.1147L256.139 13.3265L256.668 14.4213L263.88 29.1928L269.417 20.9897L273.809 14.4651L293.109 14.83L293.27 15.7058L304.888 77.9302Z" fill="white"/>
+				<path d="M362.317 18.5958L343.458 49.2629L341.064 80.2073L318.739 77.8573L320.207 49.9051L304.124 16.5961L305.05 16.5086L324.893 14.611L325.524 15.7349L333.118 29.4264L338.053 21.8216L342.503 14.9613L342.768 15.0051L348.569 16.0707L362.317 18.5958Z" fill="white"/>
+				<path d="M62.0703 67.523C61.3947 69.2746 60.4841 70.8802 59.3678 72.3398C59.0887 72.6901 58.8097 73.0405 58.5159 73.3762C58.1487 73.7995 57.7521 74.2082 57.3262 74.6169C56.9296 75.011 56.489 75.4051 56.0337 75.77C55.8134 75.9597 55.5784 76.1349 55.3434 76.3101C54.888 76.6604 54.4033 76.9961 53.904 77.3172C53.3899 77.6383 52.8758 77.9448 52.3617 78.2222C51.8183 78.5141 51.2748 78.7768 50.7167 79.025C50.4376 79.1563 50.1439 79.2731 49.8648 79.3899C49.292 79.6234 48.7192 79.8424 48.117 80.0175C47.8967 80.0905 47.691 80.1635 47.4854 80.2219C47.3239 80.2803 47.1623 80.3241 47.0007 80.3679C46.237 80.5868 45.4585 80.762 44.6507 80.9225C44.636 80.9371 44.6213 80.9371 44.6066 80.9371C44.2247 81.0101 43.8429 81.0831 43.4463 81.1269C43.0497 81.1999 42.6531 81.2582 42.2419 81.2874C42.1097 81.302 41.9922 81.3166 41.86 81.3312C41.2578 81.3896 40.6556 81.4334 40.0387 81.4772C39.6422 81.5064 39.2456 81.521 38.849 81.521C38.8343 81.5356 38.805 81.5356 38.7756 81.521C38.1734 81.5356 37.5859 81.521 36.969 81.5064C36.4255 81.5064 35.8674 81.448 35.324 81.4042C27.8038 80.8933 21.2972 77.6237 14.9374 73.9454C14.0855 73.4492 13.4686 73.0405 13.0427 72.7631C12.558 72.4128 12.3376 72.2231 12.3376 72.2231L22.2959 60.3416L24.1172 58.1667C24.1172 58.1667 26.6435 60.0497 29.2285 61.3487C29.3461 61.4071 29.4636 61.4655 29.5957 61.5385C29.8454 61.6699 30.0951 61.8012 30.3448 61.9326C30.5945 62.064 30.8589 62.1953 31.1233 62.3413C31.373 62.4727 31.6373 62.604 31.9017 62.7208C32.0339 62.7938 32.1661 62.8522 32.2983 62.9105C32.5627 63.0273 32.827 63.1295 33.0914 63.2317C33.2236 63.2755 33.3558 63.3338 33.488 63.363C33.7524 63.4506 34.0314 63.5236 34.2958 63.582C34.6924 63.6696 35.1036 63.7134 35.5002 63.7134C36.5871 63.7134 37.6593 63.363 38.7021 62.4143C42.0069 59.4074 39.9653 55.6999 37.2774 53.5834C33.6055 50.6934 28.9935 49.1753 24.0585 44.4315C17.8015 38.4324 14.1002 32.6814 16.4062 24.4636C16.6999 23.4419 17.0377 22.4785 17.4343 21.5589C20.1956 15.1073 25.5713 10.9765 32.9152 9.41471C35.0302 8.97682 37.0718 8.75787 39.0546 8.75787C41.8013 8.75787 44.4304 9.15198 46.9713 9.8818H47.0154C52.4792 11.429 57.5171 14.4213 62.3494 18.0704C64.2001 19.4716 64.4791 19.7636 64.4791 19.7636L53.8746 33.309C53.8746 33.309 48.1904 29.4118 46.2516 28.1857C46.002 28.0251 45.7082 27.8208 45.3704 27.6018C45.1501 27.4559 44.9151 27.2953 44.6654 27.1348C44.5332 27.0472 44.401 26.9742 44.2688 26.8866C44.0044 26.7261 43.7254 26.5655 43.4463 26.4049C42.3153 25.7773 41.0522 25.2518 39.8919 25.2518C38.7315 25.2518 37.7328 25.7627 37.0424 27.1639C35.7205 29.8059 37.5565 32.3895 40.2884 34.0534C44.166 36.4327 48.9395 39.4833 52.2002 42.1107C62.2907 50.2847 65.522 58.6046 62.0703 67.523Z" fill="white"/>
+				</g>
+				<defs>
+				<clipPath id="clip0_165_690">
+				<rect width="381" height="100" fill="white"/>
+				</clipPath>
+				</defs>
+			</symbol>
+		</svg>
+					
+		<svg style="display: none">
+			<symbol id="startbutton" viewbox="0 0 50 56">
+				<path d="M5.5332 55.3574C4.10742 55.3574 2.86719 54.8398 1.8125 53.8047C0.777344 52.7695 0.259766 51.3242 0.259766 49.4688V6.28516C0.259766 4.44922 0.777344 3.01367 1.8125 1.97852C2.86719 0.943359 4.10742 0.425781 5.5332 0.425781C6.2168 0.425781 6.90039 0.542969 7.58398 0.777344C8.28711 0.992187 9.05859 1.34375 9.89844 1.83203L45.2891 22.3398C46.6562 23.1211 47.6914 23.9414 48.3945 24.8008C49.1172 25.6406 49.4785 26.666 49.4785 27.877C49.4785 29.0879 49.1172 30.123 48.3945 30.9824C47.6914 31.8223 46.6562 32.6426 45.2891 33.4434L9.89844 53.9512C9.05859 54.4395 8.28711 54.791 7.58398 55.0059C6.90039 55.2402 6.2168 55.3574 5.5332 55.3574Z" fill="#5e0ba8"/>
+			</symbol>
+		</svg>
+
+		<svg style="display: none">
+			<symbol id="blink_star" viewbox="0 0 58 58">
+				<path d="M24.3107 3.67252C25.9215 -0.680573 32.0785 -0.68056 33.6893 3.67253L38.4656 16.5803C38.972 17.9489 40.0511 19.028 41.4197 19.5344L54.3275 24.3107C58.6806 25.9215 58.6806 32.0785 54.3275 33.6893L41.4197 38.4656C40.0511 38.972 38.972 40.0511 38.4656 41.4197L33.6893 54.3275C32.0785 58.6806 25.9215 58.6806 24.3107 54.3275L19.5344 41.4197C19.028 40.0511 17.9489 38.972 16.5803 38.4656L3.67252 33.6893C-0.680573 32.0785 -0.68056 25.9215 3.67253 24.3107L16.5803 19.5344C17.9489 19.028 19.028 17.9489 19.5344 16.5803L24.3107 3.67252Z" fill="white" fill-opacity="0.5"/>
+			<symbol>
+		</svg>
+
+		<svg style="display: none">
+			<symbol id="star_green" viewbox="0 0 52 50">
+				<path d="M20.2937 4.5623C22.0898 -0.965562 29.9102 -0.965561 31.7063 4.5623L33.6335 10.4934C34.4367 12.9656 36.7405 14.6393 39.3398 14.6393H45.5762C51.3885 14.6393 53.8052 22.077 49.1029 25.4934L44.0576 29.1591C41.9546 30.6869 41.0747 33.3951 41.8779 35.8673L43.8051 41.7984C45.6012 47.3262 39.2743 51.923 34.572 48.5066L29.5267 44.8409C27.4238 43.3131 24.5762 43.3131 22.4733 44.8409L17.428 48.5066C12.7257 51.923 6.39882 47.3262 8.19493 41.7984L10.1221 35.8673C10.9253 33.3951 10.0454 30.6869 7.94244 29.1591L2.89713 25.4934C-1.80515 22.077 0.611499 14.6393 6.42384 14.6393H12.6602C15.2595 14.6393 17.5633 12.9656 18.3665 10.4934L20.2937 4.5623Z" fill="#6CA42F"/>
+			<symbol>
+		</svg>
+
+		<svg style="display: none">
+			<symbol id="star_orange" viewbox="0 0 52 50">
+				<path d="M20.2937 4.5623C22.0898 -0.965562 29.9102 -0.965561 31.7063 4.5623L33.6335 10.4934C34.4367 12.9656 36.7405 14.6393 39.3398 14.6393H45.5762C51.3885 14.6393 53.8052 22.077 49.1029 25.4934L44.0576 29.1591C41.9546 30.6869 41.0747 33.3951 41.8779 35.8673L43.8051 41.7984C45.6012 47.3262 39.2743 51.923 34.572 48.5066L29.5267 44.8409C27.4238 43.3131 24.5762 43.3131 22.4733 44.8409L17.428 48.5066C12.7257 51.923 6.39882 47.3262 8.19493 41.7984L10.1221 35.8673C10.9253 33.3951 10.0454 30.6869 7.94244 29.1591L2.89713 25.4934C-1.80515 22.077 0.611499 14.6393 6.42384 14.6393H12.6602C15.2595 14.6393 17.5633 12.9656 18.3665 10.4934L20.2937 4.5623Z" fill="#F19B36"/>
+			<symbol>
+		</svg>
+
+		<svg style="display: none">
+			<symbol id="star_gray" viewbox="0 0 52 50">
+				<path d="M20.2937 4.5623C22.0898 -0.965562 29.9102 -0.965561 31.7063 4.5623L33.6335 10.4934C34.4367 12.9656 36.7405 14.6393 39.3398 14.6393H45.5762C51.3885 14.6393 53.8052 22.077 49.1029 25.4934L44.0576 29.1591C41.9546 30.6869 41.0747 33.3951 41.8779 35.8673L43.8051 41.7984C45.6012 47.3262 39.2743 51.923 34.572 48.5066L29.5267 44.8409C27.4238 43.3131 24.5762 43.3131 22.4733 44.8409L17.428 48.5066C12.7257 51.923 6.39882 47.3262 8.19493 41.7984L10.1221 35.8673C10.9253 33.3951 10.0454 30.6869 7.94244 29.1591L2.89713 25.4934C-1.80515 22.077 0.611499 14.6393 6.42384 14.6393H12.6602C15.2595 14.6393 17.5633 12.9656 18.3665 10.4934L20.2937 4.5623Z" fill="white"/>
+			<symbol>
+		</svg>
+
+		<svg style="display: none">
+		  <defs>
+			<symbol id="ball_blue" viewbox="0 0 33 33">
+			  <circle cx="16.5" cy="16.5" r="16.5" fill="#6EE1FA"/>
+			  <circle cx="11" cy="12" r="4" fill="white" fill-opacity="0.5"/>
+			</symbol>
+		  </defs>
+		</svg>
+
+		<svg style="display: none">
+		  <defs>
+			<symbol id="ball_purple" viewbox="0 0 33 33">
+			  <circle cx="16.5" cy="16.5" r="16.5" fill="#C285F7"/>
+			  <circle cx="11" cy="12" r="4" fill="white" fill-opacity="0.5"/>
+			</symbol>
+		  </defs>
+		</svg>
+
+		<div id="music" class="music"></div>
+		
+		<div id = "divStartPage" class="divStartPage divVisible">
+			<svg class='star_start1'><use href='#blink_star'></svg>
+			<svg class='star_start2'><use href='#blink_star'></svg>
+			<svg class='logoStart'><use href='#logo'><svg>
+			<div class="startButton" onclick=startLevels()>
+				<svg class='box50'><use href='#startbutton'></svg>
+			</div>
+		</div>
+
+		<div id = "divLevelsPage" class=" divLevelsPage divDisplayNone">
+			<svg class='star_level1'><use href='#blink_star'></svg>
+			<svg class='star_level2'><use href='#blink_star'></svg>
+			<svg class='logoLevels'><use href='#logo'></svg>
+				<div id="divLevelsTable" class="divLevelsTable"></div>
+		</div>
+		 
+		<div id = "divQuestionPage" class="divQuestionPage">
+			<div class='titleQuestion'>Sommy</div>
+			<div class="centertweak divCenter top10 height100" style="width: 650px;" id="divOfProgress">	
+			</div>
+
+			<div class="height100">
+				<div id="divFiller"></div>
+			</div>
+		
+			
+			<div class="divCenter top25 margin35">
+
+				<table>
+					<tr><td class="w100 alignCenter"><div id="numberTop"></div></td></tr>
+					<tr><td class="bottomLine"></td></tr>
+				</table>
+				<div id="lineTop"></div>
+				<table>
+					<tr>
+						<td class="w50 alignCenter">
+							<div id="numberLeft"></div>
+						</td>
+						<td class="middleLine"></td>
+						<td class="w50 alignCenter">
+							<div id="numberRight"></div>
+							<div id="divWithStars" class="explosion"></div>
+						</td>
+					</tr>
+				</table>
+			</div>
+			
+			<div id="timer" class="timer margin35 divDisplayNone"><span></span></div>
+			
+			<div id="divHint" class="divHint   divUnvisible" > 
+				<table>
+					<tr><td style="width: 300px;" class="  gpttoleftA alignRight"><div id="ballsLeftA"></div></td><td class= "gpttorightA alignLeft"><div id="ballsRightA"></div></td></tr>
+					<tr><td style="width: 300px;" class="  gpttoleftB alignRight"><div id="ballsLeftB"></div></td><td class= "gpttorightB alignLeft"><div id="ballsRightB"></div></td></tr>
+				</table>
+				<div class=" height100">
+					<div id="divFiller"></div>
+				</div>
+			</div>
+
+			
+			<div class=" height100">
+				<div id="divFiller"></div>
+			</div>
+
+            <div id="divOfAnswers"class="divCenter  screencenter  popupcontainer"  style="display: flex;  flex-wrap: wrap; justify-content: center; gap: 50px;" " ></div>
+
+		</div>
+
+		<div id = "divEndPage" class="divEndPage divDisplayNone">
+			<svg class='logoEnd'><use href='#logo'></svg>
+			
+			<div id="diploma_End"></div>
+			
+			<!-- <svg class='blink_star1'><use href='#blink_star'></svg> -->
+			<!-- <svg class='blink_star2'><use href='#blink_star'></svg> -->
+			<div id="endButton" class="endButton endButtonPurple" onclick=startLevels()>
+				<svg class='box30'><use href='#startbutton'></svg>
+			</div>
+		</div>
+
+		<script>
+			var totalSeconds;
+			var countDownSeconds;
+			var musicCounter;
+			var musicCounterTotal;
+			var musicLeft;
+			var musicTimeout;
+			var soundError = document.getElementById("soundError");
+			var soundGood = document.getElementById("soundGood");
+			var soundStart = document.getElementById("soundStart");
+			var soundLevel3 = document.getElementById("soundLevel3");
+			var soundLevel5 = document.getElementById("soundLevel5");
+			var soundLevel8= document.getElementById("soundLevel8");
+			var soundLevel99= document.getElementById("soundLevel99");
+			var startTime;
+			var endTime;
+			var totalTime;
+			const jsConfetti = new JSConfetti();
+			var numberOfQuestions;
+			var timerAfterAnswer;
+			var diplomaQuestions;
+			var countGood;
+			var countGoodInFirstRound;
+			var countError;
+			var countErrorInRound;
+			var confettis;
+			var progress;
+			var endOfQuestion;
+			var topNumber;
+			var leftNumber;
+			var levelNUMBER;
+			var topNumberMIN;
+			var topNumberMAX;
+			var leftNumberMIN;
+			var leftNumberMAX;
+			var timerActive;
+			var withDiploma;
+
+			let lastQuestion = null;
+
+			startApp();
+
+			function showPage(page) {
+				document.getElementById("divLevelsPage").className = "divLevelsPage divDisplayNone";
+				document.getElementById("divQuestionPage").className = "divQuestionPage divDisplayNone";
+				document.getElementById("divEndPage").className = "divEndPage divDisplayNone";
+				document.getElementById("divStartPage").className = "divStartPage divDisplayNone";
+				document.getElementById(page).className = page + " divDisplay";
+			}
+
+			function startApp() {
+				showPage('divStartPage');
+			}
+
+			function resetVariables() {
+				musicCounter = 1;
+				musicCounterTotal = 1;
+				musicLeft = -600;
+				countGood = 0;
+				countGoodInFirstRound = 0;
+				countError = 0;
+				confettis = 2;
+				endOfQuestion = false;
+				numberOfQuestions = 10;
+				timerAfterAnswer = 1500;
+				timerActive = false;
+				withDiploma = false;
+				diplomaQuestions = [ [2,1], [3,1], [3,2], [4,1], [4,2], [4,3], [5,1], [5,2], [5,3], [5,4], [6,1], [6,2], [6,3], [6,4], [6,5], [7,1], [7,2], [7,3], [7,4], [7,5], [7,6], [8,1], [8,2], [8,3], [8,4], [8,5], [8,6], [8,7], [9,1], [9,2], [9,3], [9,4], [9,5], [9,6], [9,7], [9,8], [10,1], [10,2], [10,3], [10,4], [10,5], [10,6], [10,7], [10,8], [10,9] ];
+				if (levelNUMBER == 99) {
+					numberOfQuestions = 45;
+					timerAfterAnswer = 500;
+				}
+				progress = [];
+				for (var i = 1; i <= numberOfQuestions; i++) {
+					progress.push('gray');
+				}
+			}
+
+			function startLevels() {
+				playAudio('soundGood');
+				document.getElementById("music").innerHTML = "<div class='music'><div>";
+				showPage('divLevelsPage');
+				levellist = [];
+				getLevels();
+				var result = "<table class='tableLevel'>";
+				for (var i = 0; i < levellist.length; i+=3 ) {
+					result = result + "<tr>"
+					for (var j = 0; j < 3; j++) {
+						result = result + "<td onclick=startNewLevel('" 
+						+ levellist[i+j].levelNumber + "'," + levellist[i+j].topNumberMin + "," + levellist[i+j].topNumberMax + "," + levellist[i+j].leftNumberMin + "," + levellist[i+j].leftNumberMax + ")>"
+						+ "<div class='" + levellist[i+j].buttonExtraClass + "'>";
+						if (levellist[i+j].levelNumber == 99) {
+							result = result + "<div class='top10'>" + levellist[i+j].levelImage + "</div>";
+						} else {
+							result = result	+ "<table><tr><td class='w50 alignCenter'>" + levellist[i+j].buttonTop + "</td></tr>"
+							+ "<tr><td class='buttonBottomLine'></td></tr></table>"
+							+ "<table><tr><td class='w50 alignCenter'>" + levellist[i+j].buttonLeft + "</td><td class='buttonMiddleLine'></td><td class='w50 alignCenter'>.</td></tr></table>";
+						}
+						result = result	+ "</div>" + "</td>";
+					}
+					result = result + "</tr>";
+				}
+				result = result + "</table>"
+				document.getElementById('divLevelsTable').innerHTML = result;
+				
+			}
+			
+			function startEnd(seconds) {
+				timerActive = false;
+				var result = "";
+				if (withDiploma) {
+					result = result + "<div class='diploma_End'><img src='diplomaEnd.svg'>";
+				}
+				result = result	+ "<div id='totalTime' class='scorecard alignCenter'>" + seconds + " 'sec.'</div>"
+				+ "<div id='divOfProgressAtEnd' class='divCenter divOfProgressAtEnd'></div>" + "</div>";
+				document.getElementById('diploma_End').innerHTML = result;
+				showPage('divEndPage');
+				showProgress('divOfProgressAtEnd', progress);
+				document.getElementById("endButton").className = "endButton endButtonPurple divVisible";
+			}
+
+			function startMusic() {
+				document.getElementById("endButton").className = "endButton endButtonPurple divUnvisible";
+				document.getElementById("music").innerHTML = "<div class='music' style='left: " + musicLeft + "px'><img src='music_" + musicCounter + ".svg'><div>";
+				musicCounter++;
+				musicCounterTotal++;
+				musicLeft = musicLeft + 20;
+				if (musicCounter > 7) { musicCounter = 1 };
+				timeout = setTimeout(startMusic, 300);
+				if (musicCounterTotal > 7 * 5) {
+					clearTimeout(timeout);
+					document.getElementById("endButton").className = "endButton endButtonPurple divVisible";
+				}
+			}
+			
+			function startLevel(choosenLevel) {
+				level = levellist[choosenLevel];
+				startNewLevel(level.levelNumber, level.topNumberMin,  level.topNumberMax, level.leftNumberMin, level.leftNumberMax);
+			}
+			
+			function startNewLevel(levelNumber, topNumberMin, topNumberMax, leftNumberMin, leftNumberMax) {
+				levelNUMBER = levelNumber;
+				topNumberMIN = topNumberMin;
+				topNumberMAX = topNumberMax;
+				leftNumberMIN = leftNumberMin;
+				leftNumberMAX = leftNumberMax;
+				resetVariables();
+				startTime = performance.now();
+				playAudio('soundGood');
+				document.documentElement.style.setProperty('--timer_color', '#C285F7');
+				playAudio('soundStart');
+				totalSeconds = numberOfQuestions * 3;
+
+				countDownSeconds = new Date().getTime() / 1000 + totalSeconds;
+				if (levelNUMBER == 99) {
+					timerActive = true;
+					shuffle(diplomaQuestions);
+					document.getElementById("timer").className = "timer divVisible";
+					document.getElementById("divHint").className = "divHint divDisplayNone";
+					var x = setInterval(function() {
+						var now = new Date().getTime() / 1000;
+						var distance = countDownSeconds - now;
+						var seconds = Math.floor((distance % (1000 * 60)));
+						var percentage = Math.floor(seconds / totalSeconds * 100);
+						var percentageTxt = percentage + '%';
+						if (percentage < 5) {
+							document.documentElement.style.setProperty('--timer_color', '#FD4D50');
+						} else if (percentage < 10) {
+							document.documentElement.style.setProperty('--timer_color', '#F19B36');
+						}
+						document.getElementById("timer").innerHTML = "<span style='width: " + percentageTxt + "'></span>";
+						if (distance < 0) {
+							clearInterval(x);
+							if (timerActive) {
+								startEnd(totalSeconds);
+							}
+						}
+					}, 100);
+				}
+				startNewQuestion();
+			}
+			
+			function startNewQuestion() {
+				let newTopNumber, newLeftNumber;
+			
+				do {
+					newTopNumber = Math.floor(Math.random() * (topNumberMAX - topNumberMIN + 1)) + topNumberMIN;
+					newLeftNumber = Math.floor(Math.random() * (leftNumberMAX - leftNumberMIN + 1)) + leftNumberMIN;
+				} while (lastQuestion && lastQuestion.top === newTopNumber && lastQuestion.left === newLeftNumber);
+			
+				lastQuestion = { top: newTopNumber, left: newLeftNumber };
+			
+				document.getElementById("numberTop").innerText = newTopNumber;
+				document.getElementById("numberLeft").innerText = newLeftNumber;
+			
+				// Rest van de vraaglogica
+			}
+			
+			function startNewQuestion() {
+				showPage('divQuestionPage');
+				if (levelNUMBER < 99) {
+					document.getElementById("divHint").className = "divHint divUnvisible";
+					document.getElementById("timer").className="timer divDisplayNone";
+				}
+				if (countGood < numberOfQuestions) {
+					endOfQuestion = false;
+					countErrorInRound = 0;
+					if (levelNUMBER < 99) {
+						topNumber = numberBetween(topNumberMIN, topNumberMAX);
+						if (leftNumberMIN == leftNumberMAX) {
+							leftNumber = leftNumberMAX;
+						} else {
+							leftNumber = numberBetween(leftNumberMIN, topNumber - 1);
+						}
+					} else {
+						topNumber = diplomaQuestions[countGood][0];
+						leftNumber = diplomaQuestions[countGood][1];
+					}
+					showQuestion(topNumber, leftNumber);
+					showProgress('divOfProgress', progress);
+				} else {
+					endTime = performance.now();
+					totalTime = Math.floor((endTime - startTime) / 1000);
+					if (levelNUMBER < 99) {
+						document.getElementById("divHint").className = "divHint divUnvisible";
+						document.getElementById("timer").className = "timer divDisplayNone";
+					} else {
+						document.getElementById("divHint").className = "divHint divDisplayNone";
+						document.getElementById("timer").className = "timer divUnvisible";
+					}
+					if (countGoodInFirstRound == numberOfQuestions && levelNUMBER == 99) { 
+						withDiploma = true;
+						playAudio('soundLevel99');
+						startMusic();
+					} else if (countGoodInFirstRound == numberOfQuestions && levelNUMBER < 99) {
+						playAudio('soundLevel8');
+					} else if (countGoodInFirstRound > numberOfQuestions - 1) {
+						playAudio('soundLevel5');
+					} else {
+						playAudio('soundLevel3');
+					}
+					setTimeout(function(){
+						startEnd(totalTime);
+					}, timerAfterAnswer * 2);
+				}
+			}
+
+			function numberBetween(minNumber, maxNumber) {
+				return Math.floor(Math.random() * (maxNumber - minNumber + 1)) + minNumber;
+			}
+			
+			function showProgress(divOfProgress, colors) {
+			  var result = "<div>";
+			  var teller = 0;
+			  for (color of colors) {
+					teller = teller + 1;
+					if (teller == 5) {
+						teller = 0;
+						result = result + "<svg class='box30'><use href='#star_" + color + "'/></svg><svg class='box30'></svg>";
+					} else {
+						result = result + "<svg class='box30'><use href='#star_" + color + "'/></svg>";
+					}
+			  }
+			  result = result + "</div>"
+			  document.getElementById(divOfProgress).innerHTML = result;
+			}
+
+			function showHint(numberTop, numberLeft) {
+				showBalls('ballsLeft', numberLeft, 'purple');
+				showBalls('ballsRight', numberTop - numberLeft, 'blue');
+			}
+			
+			function showQuestion(numberTop, numberLeft) {
+				showNumber('numberTop', numberTop);
+				showNumber('numberLeft', numberLeft);
+				showNumber('numberRight', '');
+				answerlist = [];
+				answerlistOriginal = [];
+				getAnswers(numberTop - numberLeft);
+				var result = "";
+				<!-- var result = "<table class='top50'><tr>"; -->
+
+				for (answer of answerlist) {
+					lottieStars = '';
+					if (answer.correctAnswer) {
+						lottieStars = "<div id='divLottieStars' class='divLottieStars divDisplayNone popup'>"
+						+ "<dotlottie-player src='https://lottie.host/b749d402-6ea3-40b4-a0ea-42420b0a3624/iiHVfEKT2z.lottie'"
+						+ "background='transparent' speed='1' style='width: 150px; height: 150px;' loop autoplay></dotlottie-player>" + "</div>"
+					} else {
+						lottieStars = '';
+					}
+				
+					result = result  + "<div id='answer" + answer.answerId + "' "
+						+ "onclick=answerClick(" + answer.answerId + ") " + "class='" + answer.answerStatus
+						+ "'>" + answer.answerNumber + lottieStars	+ "</div>" ;
+				}
+			
+
+				document.getElementById('divOfAnswers').innerHTML = result;
+			}
+
+			function showNumber(divName, number) {
+				var result = "<div class='bigNumber'>" + number + "</div>";
+				document.getElementById(divName).innerHTML = result;
+			}
+			
+			function showTwoBalls(numberOfBallsLeft, numberOfBallsRight) {
+				showBalls('ballsLeft', numberOfBallsLeft, 'purple');
+				showBalls('ballsRight', numberOfBallsRight, 'blue');
+			}
+					  
+			function showBalls(divOfBalls, numberOfBalls, colorOfBalls) {
+				var numberOfBallsInA = 0;
+				var numberOfBallsInB = 0;
+				if (numberOfBalls > 5) {
+					numberOfBallsInA = 5;
+					numberOfBallsInB = numberOfBalls - 5;
+				} else {
+					numberOfBallsInA = numberOfBalls;
+					numberOfBallsInB = 0;
+				}
+				showBallsInPart(divOfBalls, 'A', numberOfBallsInA, colorOfBalls);
+				showBallsInPart(divOfBalls, 'B', numberOfBallsInB, colorOfBalls);
+			}
+					  
+			function showBallsInPart(divOfBalls, part, numberOfBalls, colorOfBalls) {
+				var svg = "<div class='marginBalls'>";
+				for (var i = 1; i <= numberOfBalls; i++) {
+					svg = svg + "<svg class='box50'><use href='#ball_" + colorOfBalls + "'/></svg>";
+				}
+				svg = svg + "</div>"
+				document.getElementById(divOfBalls + part).innerHTML = svg;
+			}
+
+			function shuffle(array) {
+				let currentIndex = array.length;
+				while (currentIndex != 0) {
+					let randomIndex = Math.floor(Math.random() * currentIndex);
+					currentIndex--;
+					[array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+				}
+			}
+			
+			function getLevels() {
+				newLevel(1, 'Splits met 1', 2, 10, 1, 1, '.', '1', 'levelButton', '');
+				newLevel(2, 'Splits met 2', 3, 10, 2, 2, '.', '2', 'levelButton', '');
+				newLevel(3, 'Splits met 5', 6, 10, 5, 5, '.', '5', 'levelButton', '');
+				newLevel(4, 'Splits 5', 5, 5, 1, 4, '5', '.', 'levelButton', '');
+				newLevel(5, 'Splits 6', 6, 6, 1, 5, '6', '.', 'levelButton', '');
+				newLevel(6, 'Splits 7', 7, 7, 1, 6, '7', '.' ,'levelButton', '');
+				newLevel(7, 'Splits 8', 8, 8, 1, 7, '8', '.', 'levelButton', '');
+				newLevel(8, 'Splits 9', 9, 9, 1, 8, '9', '.', 'levelButton', '');
+				newLevel(9, 'Splits 10', 10, 10, 1, 9, '10', '.', 'levelButton', '');
+				newLevel(10, 'Splits 1 tot 5', 2, 5, 1, 4,'1 ... 5','.', 'levelButton', '');
+				newLevel(11, 'Splits 1 tot 10', 2, 10, 1, 9 , '1 ... 10', '.', 'levelButton', '');
+				newLevel(99, 'Diploma', 2, 10, 1, 9, 'DIPLOMA', '.' , 'levelButton rotatedButton', '<img src="diplomaButton.svg">');
+			}
+
+			function newLevel(levelNumber, levelName, topNumberMin, topNumberMax, leftNumberMin, leftNumberMax, buttonTop, buttonLeft, buttonExtraClass, levelImage) {
+				object = {
+					levelNumber: levelNumber,
+					levelName: levelName,
+					topNumberMin: topNumberMin,
+					topNumberMax: topNumberMax,
+					leftNumberMin: leftNumberMin,
+					leftNumberMax: leftNumberMax,
+					buttonTop: buttonTop,
+					buttonLeft: buttonLeft,
+					buttonExtraClass: buttonExtraClass,
+					levelImage: levelImage
+				};
+				levellist[levellist.length] = object;
+			}
+			
+			function getAnswers(correctAnswer) {
+				possibleAnswers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+				var pa0 = possibleAnswers.indexOf(correctAnswer);
+				var a0 = correctAnswer;
+				possibleAnswers.splice(pa0, 1);
+				var pa1 = Math.floor((Math.random() * 9));
+				var a1 = possibleAnswers[pa1];
+				possibleAnswers.splice(pa1, 1);
+				var pa2 = Math.floor((Math.random() * 7));
+				var a2 = possibleAnswers[pa2];
+				possibleAnswers.splice(pa2, 1);
+				var pa3 = Math.floor((Math.random() * 5));
+				var a3  = possibleAnswers[pa3];
+				possibleAnswers.splice(pa3, 1);
+				var pa4 = Math.floor((Math.random() * 3));
+				var a4 = possibleAnswers[pa4];
+				newAnswer(0, a0, true, false, 'numberCard numberCardWhite');
+				newAnswer(1, a1, false, false, 'numberCard numberCardWhite');
+				newAnswer(2, a2, false, false, 'numberCard numberCardWhite');
+				newAnswer(3, a3, false, false, 'numberCard numberCardWhite');
+				newAnswer(4, a4, false, false, 'numberCard numberCardWhite');
+				answerlistOriginal = [];
+				for (answer of answerlist) {
+					answerlistOriginal.push(answer);
+				}
+				shuffle(answerlist);
+			}
+
+			function newAnswer(answerId, answerNumber, correctAnswer, answerClicked, answerStatus) {
+				object = {
+					answerId, answerId,
+					answerNumber: answerNumber,
+					correctAnswer: correctAnswer,
+					answerClicked: answerClicked,
+					answerStatus: answerStatus
+				};
+				answerlist[answerlist.length] = object;
+			}
+
+			function answerClick(i) {
+				if (!answerlist[i].answerClicked && !endOfQuestion) {
+					answerlist[i].answerClicked = true;
+					if (answerlistOriginal[i].correctAnswer) {
+						for (var j = 0; j < 5; j++) {
+							if (!answerlist[j].answerClicked) {
+								answerlist[j].answerStatus="numberCard numberCardGrey";
+								document.getElementById("answer"+j).className = answerlist[j].answerStatus;
+							}
+						}
+						answerlist[i].answerStatus="confettiButton numberCard numberCardGreen";
+						showNumber('numberRight', answerlistOriginal[i].answerNumber);
+						countGood = countGood + 1;
+						document.getElementById("divLottieStars").className = "divLottieStars divDisplay";
+						 
+						playAudio('soundGood');
+						if (countErrorInRound == 0) {
+							countGoodInFirstRound = countGoodInFirstRound + 1;
+							progress[countGood - 1] = 'green';
+							showProgress('divOfProgress', progress);
+							if (levelNUMBER < 99) {
+								confettis = confettis + 1;
+							} else {
+								confettis = 3;
+							}
+						}
+						const defaults = {
+						  spread: 180,
+						  ticks: 10,
+						  gravity: 7,
+						  decay: 0.90,
+						  startVelocity: 30,
+						  shapes: ["image"],
+						  origin: { y: 0.5, x: 0.5 },
+						};
+						confetti({
+							...defaults,
+							shapeOptions: { image: [{src: "star_yellow.png", width: 80, height: 80, }],},
+							particleCount: confettis,
+							scalar: 4,
+						});
+						confetti({
+							...defaults,
+							shapeOptions: { image: [{src: "star_green.png", width: 80, height: 80, }],},
+							particleCount: confettis,
+							scalar: 4,
+						});
+						endOfQuestion = true;
+						setTimeout(function(){
+							startNewQuestion();
+						}, timerAfterAnswer);
+					} else {
+						answerlist[i].answerStatus="numberCard numberCardOrange";
+						if (levelNUMBER < 99) { document.getElementById("divHint").className = "divHint margin35 divVisible"; }
+						showHint(topNumber, leftNumber);
+						countError = countError + 1;
+						playAudio('soundError');
+						countErrorInRound = countErrorInRound + 1;
+						if (confettis > 2) {
+							confettis = confettis / 2;
+						}
+						progress[countGood] = 'orange';
+						showProgress('divOfProgress', progress);
+					}
+				}
+				document.getElementById("answer"+i).className = answerlist[i].answerStatus;
+			}
+			
+			function playAudio(playSound) {
+				if (playSound == 'soundGood') {	soundGood.play(); }
+				else if (playSound == 'soundError') { soundError.play(); } 
+				else if (playSound == 'soundLevel3') { soundLevel3.play(); }
+				else if (playSound == 'soundLevel5') { soundLevel5.play(); }
+				else if (playSound == 'soundLevel8') { soundLevel8.play(); }
+				else if (playSound == 'soundLevel99') { soundLevel99.play(); }
+				else if (playSound == 'soundStart') {	soundStart.play(); }
+			} 
+		</script>
+    </body>
+</html>
