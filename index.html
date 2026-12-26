@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html>
+	<head>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+	</head>
   
     <body>
 		<script src="https://code.jquery.com/jquery-1.10.2.js"></script>
@@ -10,441 +13,262 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
         <style>
-			:root {
-			  --timer_color: #6CA42F;
-			}
-
-
+			:root { --timer_color: #6CA42F; }
 
 			@font-face {
-    			font-family: firstFont;
-    			src: url(WickedMouse-aGoK.ttf);
+				font-family: firstFont;
+				src: url(WickedMouse-aGoK.ttf);
 			}
 
-            body {
+			/* Schaal: 1rem = 1px uit het oude ontwerp x 10, begrensd door hoogte én breedte.
+			   Het ontwerpvlak is 100rem hoog en minimaal 74rem breed. */
+			html { font-size: min(.926vh, 1.35vw); font-size: min(.926dvh, 1.35vw); }
+
+			body {
+				margin: 0;
+				overflow: hidden;
 				font-family: firstFont, sans-serif;
-                background: #5e0ba8;
-            }
-        
-			table {
-				width: 100%;
-				margin: 0px;
+				font-size: 1.6rem;
+				background: #5e0ba8;
 			}
-			
-			td {
-				padding: 0px 0px 0px 0px;
-				text-align: center;
-			}
-			
 
-			.divHint {
-				margin-top: 10px;
+			/* ---------- Pagina's: altijd 100% hoog, inhoud gecentreerd ---------- */
+			.divStartPage.divDisplay,
+			.divLevelsPage.divDisplay,
+			.divQuestionPage.divDisplay,
+			.divEndPage.divDisplay {
+				box-sizing: border-box;
+				padding: 4rem 0;
+				height: 100vh;
+				height: 100dvh;
+				overflow-y: auto;
 				display: flex;
+				flex-direction: column;
 				align-items: center;
-				height: 160px;
+				justify-content: center;
+				justify-content: safe center;
+				gap: 3rem;
 			}
-			
-			.divCenter { 
-                text-align: center; 
-            }
 
-            .divMiddle {
-                justify-content: center;
-				align-items: center;
-            }
+			/* Vraag- en eindpagina: logo bovenaan */
+			.divQuestionPage.divDisplay {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr);
+				justify-items: center;
+				align-content: start;
+				gap: 0;
+				padding-bottom: 10rem;
 
-			.divVisible { visibility: visible; }
-			.divUnvisible { visibility: hidden; }
-			.divDisplay { display: block; }
-			.divDisplayNone { display: none; }
-			.box30 { width: 30px; height: 30px; padding-right: 5px; }
-			.box50 { width: 50px; height: 50px; padding-right: 5px; }
-			.box100 { width: 100px; height: 100px; }
-			.margin20 { margin-left: 20%; margin-right: 20%; }
-			.margin35 {	margin-left: 35%; margin-right: 35%; }
-			.marginBalls { margin-right: 12px; margin-left: 12px; }
-			.height100 { height: 100px; }
-			.height80 { height: 80px; }
-			.w100 { width: 100%; }
-			.w50 { width: 50%; }
-			.w25 { width: 25%; }
-			.alignLeft { text-align: left; }
-			.alignRight { text-align: right; }
+				/* logo, flex (min. 4rem), sterren, flex, splitsboom, flex, timer/hint, flex, antwoorden, flex */
+				grid-template-rows:
+					auto minmax(4rem, 1fr)
+					auto minmax(1.6rem, 6rem)
+					auto minmax(1.6rem, 6rem)
+					auto minmax(1.6rem, 6rem)
+					auto minmax(4rem, 1fr);
+			}
+			.logoSmall { grid-row: 1; }
+			#divOfProgress { grid-row: 3; }
+			.splitTree { grid-row: 5; }
+			.timer, .divHint { grid-row: 7; }
+			.answers { grid-row: 9; }
+			.divEndPage.divDisplay { justify-content: flex-start; gap: 6.4rem; }
+			/* Eindpagina: de inhoud staat gecentreerd in de ruimte onder het logo */
+			.divEndPage > #diploma_End { margin-top: auto; }
+			.divEndPage > .endButton { margin-bottom: auto; }
+
+			table { width: 100%; }
+			td { padding: 0; text-align: center; }
+
 			.alignCenter { text-align: center; }
-			.top5 { margin-top: 5px; }
-			.top10 { margin-top: 10px; }
-			.top25 { margin-top: 25px; }
-			.top50 { margin-top: 50px; }
-			.top100 {margin-top: 100px; }
-			.top250 {margin-top: 250px; }
+			.w50 { width: 50%; }
+			.top10 { margin-top: 1rem; }
+			.box30 { width: 3rem; height: 3rem; padding-right: .5rem; }
+			.box50 { width: 5rem; height: 5rem; padding-right: .5rem; }
 
-			.endButton {
-				width: 100px;
-				height: 50px;
-				margin-top: 5px;
-				margin-bottom: 5px;
-				margin-right: 10px;
-				padding-left: 70px;
-				padding-top: 18px;
-				border-radius: 16px;
-				color: #5e0ba8;
-			}
-			
-			.endButtonPurple {
-				position: fixed;
-				top: 80%;
-				left: calc(50% - 100px);
-				width: 100px;
-				background: white;
-				border: 2px solid #360660;
-				box-shadow: 0px 4px 0px #360660;
-				&:hover {
-					background: #C285F7;
-					color: white;
-				}
-				&:active {
-					box-shadow: none;
-					transform: translateY(4px);
-				}
-			}
-
-			.scorecard {
-				position: absolute;
-				left: 50%;
-                transform: translateX(-50%);
-				margin-top: 5px;
-				top: 400px;
-				font-size: 42px;
-				color: #5e0ba8;
-				width: 28%;
-				height: 73px;
-				background: white;
-				border-radius: 16px;
-			}
-			
-			.divOfProgressAtEnd {
-				position: absolute;
-				left: 50%;
-                transform: translateX(-47%);
-				margin-top: 175px;
-				top: 50px;
-				width: 650px;            
-			}
-			
-			
-			.divStartPage,
-			.divLevelsPage,
-			.divQuestionPage,
-			.divEndPage
-			{
-				position: relative;
-			}
-			
-			.logoStart {
-				margin-left: calc(50% - 954px/2);
-				margin-top: 15%;
-				margin-bottom: 50px;
-				width: 955px;
-				height: 175px;
-			}
-			
-			.logoLevels,
-			.logoEnd
-			{
-				margin-left: calc(50% - 382px/2);
-				margin-top: 50px;
-				margin-bottom: 20px;
-				width: 382px;
-				height: 120px;
-			}
-						
-			.star_start1 { position: fixed; left: 70%; top:15%; width: 80px; height: 80px; }
-			.star_start2 { position: fixed; left: 72%; top:25%; width: 58px; height: 58px; }
-			.star_level1 { position: fixed; left: 73%; top:62%; width: 80px; height: 80px; }
-			.star_level2 { position: fixed; left: 75%; top:72%; width: 58px; height: 58px; }
-			.blink_star1 { position: fixed; left: 66%; top:25%; width: 80px; height: 80px; }
-			.blink_star2 { position: fixed; left: 70%; top:35%; width: 58px; height: 58px; }
-			.diploma_End { position: absolute; 
-			left: 50%; top:600px; 
-            transform: translateX(-50%);
-			}
+			/* ---------- Start en levels ---------- */
+			.logoStart { width: min(95.5rem, 92vw); height: auto; aspect-ratio: 955 / 175; }
+			.logoLevels { flex: none; width: 38.2rem; height: 12rem; }
 
 			.startButton {
 				box-sizing: border-box;
 				display: flex;
-				flex-direction: row;
 				justify-content: center;
 				align-items: center;
-				padding: 20px;
-				gap: 20px;
-				position: absolute;
-				width: 229px;
-				height: 120px;
-				left: calc(50% - 229px/2 - 0.5px);
+				width: 22.9rem;
+				height: 12rem;
 				background: white;
-				border: 4px solid #360660;
-				box-shadow: 0px 8px 0px #360660;
-				border-radius: 16px;
-				&:active {
-				  box-shadow: none;
-				  transform: translateY(4px);
-				}
-				&:hover {
-					background: #EBD1FB;
-				}
+				border: .4rem solid #360660;
+				box-shadow: 0 .8rem 0 #360660;
+				border-radius: 1.6rem;
+				&:active { box-shadow: none; transform: translateY(.4rem); }
+				&:hover { background: #EBD1FB; }
 			}
 
-		
-			.titleQuestion {
-				font-style: normal;
-				font-size: 36px;
-				line-height: 33px;
-				color: #C285F7;
-				text-align: center;
-				margin-top: 50px;
-				margin-bottom: 50px;
-			}
+			.divLevelsTable { display: flex; justify-content: center; width: 100%; }
+			.tableLevel { table-layout: fixed; width: min(70rem, 100%); }
 
-			.titleLevel {
-				font-size: 35px;
-				color: #C285F7;
-				text-align: left;
-				margin-top: 100px;
-				width: 80%;
-				letter-spacing: 2px;
-			}
-
-			.bigNumber {
-				font-style: normal;
-				font-size: 95px;
-				color: white;
-				height-max: 100px;
-			}
-			
-			.numberCard {
-				justify-content: center;
-				padding-left: 40px;
-				padding-right: 40px;
-				padding-top: 5px;
-				padding-bottom: 5px;
-                /* margin: 25px; */
-				/* margin-left: 25px; */
-				/* margin-right: 25px; */
-				border-radius: 16px;
-				font-size: 60px;
-				color: #5e0ba8;
-				height: 100px;
-				height-max: 100px;
-				width: 100px;
-				flex: 0 1 auto;
-			}
-		
-			
-			
-			.numberCardWhite {
-				background: #FFFFFF;
-				border: 4px solid #2D1356 ;
-				box-shadow: 0px 4px 0px #2D1356;
-				color: #2D1356;
-				&:hover {
-					background: #EBD1FB;;
-				}
-				&:active {
-					box-shadow: none;
-					transform: translateY(4px);
-				}
-			}
-
-			.numberCardGreen {
-				color: #6CA42F;
-				background: #DFFEBF;
-				border: 4px solid #6CA42F;
-				box-shadow: 0px 4px 0px #6CA42F;
-			}
-
-			.numberCardOrange {
-				color: #FD4D50;
-				background: #FEC1C2;
-				border: 4px solid #FD4D50;
-				box-shadow: 0px 4px 0px #FD4D50;
-			}
-
-			.numberCardGrey {
-				color: darkgrey;
-				background: lightgrey;
-				border: 4px solid darkgrey;
-				box-shadow: 0px 4px 0px darkgrey;
-			}
-			
-			.numberTop {
-				border-bottom: 10px solid #5e0ba8;
-				border-radius: 10px;
-			}
-
-			.numberLeft {
-				border-right: 10px solid #5e0ba8;
-				border-radius: 5px;
-			}
-			
-			.bottomLine {
-				border: 10px solid #C285F7;
-				border-radius: 10px;
-			}
-			
-			.buttonBottomLine {
-				border: 3px solid #C285F7;
-				border-radius: 3px;
-			}
-
-			.middleLine {
-				border-left: 20px solid #C285F7;
-				position: relative;
-				left: 0%;
-				margin-left: -10px;
-				height: 150px; 
-				border-radius: 10px;
-				top: -15px;
-			}
-
-			.buttonMiddleLine {
-				border-left: 6px solid #C285F7;
-				position: relative;
-				left: 0%;
-				margin-right: 55px;
-				height: 10px; 
-				border-radius: 3px;
-				top: -8px;
-			}
-			
-			.divLevelsTable {
-				display: flex;
-                justify-content: center;
-                align-items: center;
-            }
-
-			.tableLevel {
-				table-layout: fixed; 
-                width: 700px;
-				align-content: center;          
-			}
-			
-			.columnLevel1 {
-				width: 80px;
-				overflow: hidden;
-			}
-
-			.levelCell {
-				border: 5px solid red;
-			}
-						
 			.levelButton {
 				background: white;
-				font-size: 30px;
-				margin: 20px;
-                width: 140px;
-				border: 4px solid #2D1356;
-				justify-content: center;
-				border-radius: 25px;
-				padding: 15px;
-				box-shadow: 0px 8px 0px #2D1356;
-				&:hover {
-					background: #EBD1FB;
-				}
-				&:active {
-					box-shadow: none;
-					transform: translateY(8px);
-				}
+				font-size: 3rem;
+				margin: 1.5rem auto;
+				width: 14rem;
+				border: .4rem solid #2D1356;
+				border-radius: 2.5rem;
+				padding: 1.5rem;
+				box-shadow: 0 .8rem 0 #2D1356;
+				&:hover { background: #EBD1FB; }
+				&:active { box-shadow: none; transform: translateY(.8rem); }
 			}
-
+			.levelButton img { width: 10rem; height: 10rem; }
 			.rotatedButton {
-				transform: scale(1.2) rotate(-5deg) translateY(15px) translateX(30px);
-				&:active {
-					box-shadow: none;
-					transform: scale(1.2) rotate(-5deg) translateY(23px) translateX(30px);
-				}
+				transform: scale(1.2) rotate(-5deg) translate(1rem, 1.5rem);
+				&:active { box-shadow: none; transform: scale(1.2) rotate(-5deg) translate(1rem, 2.3rem); }
+			}
+			.buttonBottomLine { border: .3rem solid #C285F7; border-radius: .3rem; }
+			.buttonMiddleLine {
+				border-left: .6rem solid #C285F7;
+				position: relative;
+				margin-right: 5.5rem;
+				height: 1rem;
+				border-radius: .3rem;
+				top: -.8rem;
 			}
 
-			#divLottieStars {
+			/* ---------- Vraagpagina ---------- */
+			.logoSmall { flex: none; width: auto; height: 4rem; }
+			#divOfProgress { width: min(65rem, 100%); min-height: 3.5rem; text-align: center; }
+
+			.splitTree { width: min(42rem, 90%); }
+			.bigNumber { font-size: 9.5rem; color: white; }
+			.bottomLine { border: 1rem solid #C285F7; border-radius: 1rem; }
+			.middleLine {
+				border-left: 2rem solid #C285F7;
 				position: relative;
-				left: -40px;
-				top: -150px;
-				z-index: 10;
+				margin-left: -1rem;
+				height: 15rem;
+				border-radius: 1rem;
+				top: -1.5rem;
 			}
-				
-			.popupcontainer {
-				position: relative;
-				width: 90%;
-
-            }
-                
-            .screencenter {
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-            }
-
-			.gpttoleftA {
-                position: absolute;
-                left: 50%;
-				transform: translateX(-50%) translateX(-150px) ;
-
-            }
-
-			.gpttoleftB {
-				position: absolute;
-                left: 50%;
-				transform: translateX(-50%) translateX(-150px) translateY(60px);
-
-            }
-
-			.gpttorightA {
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-				transform: translateX(0px);
-            }
-
-			.gpttorightB {
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-				transform: translateX(0px);
-				transform: translateY(60px);
-
-            }
-
-			.centertweak {
-                position: absolute;
-                left: 50%;
-                transform: translateX(-47%);
-            }
 
 			.timer {
-				margin-left: 35%;
-				margin-right: 35%;
-				margin-top: 100px;
-				margin-bottom: 25px;
-				height: 20px;
-				position: relative;
+				box-sizing: border-box;
+				width: calc(64.4rem * .65); /* 65% van 3 antwoordkaarten + 2 tussenruimtes */
+				height: 2rem;
 				background: #360660;
-				border-radius: 25px;
-				padding: 5px;
+				border-radius: 2.5rem;
+				padding: .5rem;
 			}
-
 			.timer > span {
 				display: block;
 				height: 100%;
-				border-top-right-radius: 8px;
-				border-bottom-right-radius: 8px;
-				border-top-left-radius: 20px;
-				border-bottom-left-radius: 20px;
+				border-radius: 2rem .8rem .8rem 2rem;
 				background-color: var(--timer_color);
-				position: relative;
 			}
-			
-			.music {
-				position: absolute;
+
+			/* Hulpballen: twee kolommen (links/rechts), twee rijen (A/B) */
+			.divHint {
+				display: grid;
+				grid-template-columns: auto auto;
+				height: 12rem;
+				align-content: center;
+				justify-content: center;
+				align-items: center;
 			}
+			#ballsLeftA, #ballsLeftB { justify-self: end; }
+			#ballsRightA, #ballsRightB { justify-self: start; }
+			#divHint > div { min-width: 29.9rem; }
+			#ballsLeftA .marginBalls, #ballsLeftB .marginBalls { text-align: right; }
+			.marginBalls { margin: 0 1.2rem; }
+
+			/* Antwoorden: 5 op een rij als dat past, anders 3 + 2 */
+			.divQuestionPage { container-type: inline-size; }
+			.answers {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 4rem;
+				width: 100%;
+				max-width: 66rem;
+				text-align: center;
+			}
+
+			@container (min-width: 111rem) {
+				.answers { max-width: none; }
+				.timer { width: calc(110rem * .65); } /* 65% van 5 kaarten + 4 tussenruimtes */
+			}
+
+			.numberCard {
+				padding: .5rem 4rem;
+				border-radius: 1.6rem;
+				font-size: 6rem;
+				color: #5e0ba8;
+				width: 10rem;
+				height: 10rem;
+			}
+			.numberCardWhite {
+				background: #FFFFFF;
+				border: .4rem solid #2D1356;
+				box-shadow: 0 .4rem 0 #2D1356;
+				color: #2D1356;
+				&:hover { background: #EBD1FB; }
+				&:active { box-shadow: none; transform: translateY(.4rem); }
+			}
+			.numberCardGreen { color: #6CA42F; background: #DFFEBF; border: .4rem solid #6CA42F; box-shadow: 0 .4rem 0 #6CA42F; }
+			.numberCardOrange { color: #FD4D50; background: #FEC1C2; border: .4rem solid #FD4D50; box-shadow: 0 .4rem 0 #FD4D50; }
+			.numberCardGrey { color: darkgrey; background: lightgrey; border: .4rem solid darkgrey; box-shadow: 0 .4rem 0 darkgrey; }
+
+			#divLottieStars { position: relative; left: -4rem; top: -15rem; z-index: 10; }
+			#divLottieStars dotlottie-player { width: 15rem !important; height: 15rem !important; }
+
+			/* ---------- Eindpagina ---------- */
+			#diploma_End { display: flex; flex-direction: column; align-items: center; gap: 6.4rem; width: 100%; }
+			.divOfProgressAtEnd { order: 1; width: min(65rem, 90%); text-align: center; }
+			.scorecard {
+				order: 2;
+				width: 28rem;
+				height: 7.3rem;
+				font-size: 4.2rem;
+				color: #5e0ba8;
+				background: white;
+				border-radius: 1.6rem;
+			}
+			/* Met diploma: score en sterren liggen op de afbeelding */
+			.diploma_End { flex: none; position: relative; width: 66rem; height: 66rem; }
+			.diploma_End > img { width: 100%; height: 100%; }
+			.diploma_End > .scorecard,
+			.diploma_End > .divOfProgressAtEnd { position: absolute; left: 50%; transform: translateX(-50%); }
+			.diploma_End > .divOfProgressAtEnd { top: 30%; width: 65rem; }
+			.diploma_End > .scorecard { top: 53%; }
+
+			.endButton {
+				flex: none;
+				width: 10rem;
+				height: 5rem;
+				padding: 1.8rem 0 0 7rem;
+				border-radius: 1.6rem;
+				color: #5e0ba8;
+			}
+			.endButtonPurple {
+				background: white;
+				border: .2rem solid #360660;
+				box-shadow: 0 .4rem 0 #360660;
+				&:hover { background: #C285F7; color: white; }
+				&:active { box-shadow: none; transform: translateY(.4rem); }
+			}
+
+			/* ---------- Decoratie ---------- */
+			.star_start1, .star_start2, .star_level1, .star_level2 { position: fixed; width: 8rem; height: 8rem; pointer-events: none; }
+			.star_start1 { left: 70%; top: 15%; }
+			.star_start2 { left: 72%; top: 25%; width: 5.8rem; height: 5.8rem; }
+			.star_level1 { left: 85%; top: 62%; }
+			.star_level2 { left: 88%; top: 72%; width: 5.8rem; height: 5.8rem; }
+
+			/* ---------- Zichtbaarheid (als laatste, zodat deze wint) ---------- */
+			.divVisible { visibility: visible; }
+			.divUnvisible { visibility: hidden; }
+			.divDisplay { display: block; }
+			.divDisplayNone { display: none; }
 		</style>
 	
 		<audio id="soundStart"><source src="soundStart.mp3" type="audio/mp3"></audio>
@@ -522,12 +346,11 @@
 		  </defs>
 		</svg>
 
-		<div id="music" class="music"></div>
 		
 		<div id = "divStartPage" class="divStartPage divVisible">
 			<svg class='star_start1'><use href='#blink_star'></svg>
 			<svg class='star_start2'><use href='#blink_star'></svg>
-			<svg class='logoStart'><use href='#logo'><svg>
+			<svg class='logoStart'><use href='#logo'></svg>
 			<div class="startButton" onclick=startLevels()>
 				<svg class='box50'><use href='#startbutton'></svg>
 			</div>
@@ -541,19 +364,12 @@
 		</div>
 		 
 		<div id = "divQuestionPage" class="divQuestionPage">
-			<div class='titleQuestion'>Sommy</div>
-			<div class="centertweak divCenter top10 height100" style="width: 650px;" id="divOfProgress">	
-			</div>
+			<img class="logoSmall" src="sommy-logo-small.svg" alt="Sommy">
+			<div id="divOfProgress"></div>
 
-			<div class="height100">
-				<div id="divFiller"></div>
-			</div>
-		
-			
-			<div class="divCenter top25 margin35">
-
+			<div class="splitTree">
 				<table>
-					<tr><td class="w100 alignCenter"><div id="numberTop"></div></td></tr>
+					<tr><td class="alignCenter"><div id="numberTop"></div></td></tr>
 					<tr><td class="bottomLine"></td></tr>
 				</table>
 				<div id="lineTop"></div>
@@ -570,30 +386,21 @@
 					</tr>
 				</table>
 			</div>
-			
-			<div id="timer" class="timer margin35 divDisplayNone"><span></span></div>
-			
-			<div id="divHint" class="divHint   divUnvisible" > 
-				<table>
-					<tr><td style="width: 300px;" class="  gpttoleftA alignRight"><div id="ballsLeftA"></div></td><td class= "gpttorightA alignLeft"><div id="ballsRightA"></div></td></tr>
-					<tr><td style="width: 300px;" class="  gpttoleftB alignRight"><div id="ballsLeftB"></div></td><td class= "gpttorightB alignLeft"><div id="ballsRightB"></div></td></tr>
-				</table>
-				<div class=" height100">
-					<div id="divFiller"></div>
-				</div>
+
+			<div id="timer" class="timer divDisplayNone"><span></span></div>
+
+			<div id="divHint" class="divHint divUnvisible">
+				<div id="ballsLeftA"></div>
+				<div id="ballsRightA"></div>
+				<div id="ballsLeftB"></div>
+				<div id="ballsRightB"></div>
 			</div>
 
-			
-			<div class=" height100">
-				<div id="divFiller"></div>
-			</div>
-
-            <div id="divOfAnswers"class="divCenter  screencenter  popupcontainer"  style="display: flex;  flex-wrap: wrap; justify-content: center; gap: 50px;" " ></div>
-
+			<div id="divOfAnswers" class="answers"></div>
 		</div>
 
 		<div id = "divEndPage" class="divEndPage divDisplayNone">
-			<svg class='logoEnd'><use href='#logo'></svg>
+			<img class="logoSmall" src="sommy-logo-small.svg" alt="Sommy">
 			
 			<div id="diploma_End"></div>
 			
@@ -607,10 +414,6 @@
 		<script>
 			var totalSeconds;
 			var countDownSeconds;
-			var musicCounter;
-			var musicCounterTotal;
-			var musicLeft;
-			var musicTimeout;
 			var soundError = document.getElementById("soundError");
 			var soundGood = document.getElementById("soundGood");
 			var soundStart = document.getElementById("soundStart");
@@ -659,9 +462,6 @@
 			}
 
 			function resetVariables() {
-				musicCounter = 1;
-				musicCounterTotal = 1;
-				musicLeft = -600;
 				countGood = 0;
 				countGoodInFirstRound = 0;
 				countError = 0;
@@ -684,7 +484,6 @@
 
 			function startLevels() {
 				playAudio('soundGood');
-				document.getElementById("music").innerHTML = "<div class='music'><div>";
 				showPage('divLevelsPage');
 				levellist = [];
 				getLevels();
@@ -725,20 +524,6 @@
 				document.getElementById("endButton").className = "endButton endButtonPurple divVisible";
 			}
 
-			function startMusic() {
-				document.getElementById("endButton").className = "endButton endButtonPurple divUnvisible";
-				document.getElementById("music").innerHTML = "<div class='music' style='left: " + musicLeft + "px'><img src='music_" + musicCounter + ".svg'><div>";
-				musicCounter++;
-				musicCounterTotal++;
-				musicLeft = musicLeft + 20;
-				if (musicCounter > 7) { musicCounter = 1 };
-				timeout = setTimeout(startMusic, 300);
-				if (musicCounterTotal > 7 * 5) {
-					clearTimeout(timeout);
-					document.getElementById("endButton").className = "endButton endButtonPurple divVisible";
-				}
-			}
-			
 			function startLevel(choosenLevel) {
 				level = levellist[choosenLevel];
 				startNewLevel(level.levelNumber, level.topNumberMin,  level.topNumberMax, level.leftNumberMin, level.leftNumberMax);
@@ -837,7 +622,6 @@
 					if (countGoodInFirstRound == numberOfQuestions && levelNUMBER == 99) { 
 						withDiploma = true;
 						playAudio('soundLevel99');
-						startMusic();
 					} else if (countGoodInFirstRound == numberOfQuestions && levelNUMBER < 99) {
 						playAudio('soundLevel8');
 					} else if (countGoodInFirstRound > numberOfQuestions - 1) {
@@ -847,7 +631,7 @@
 					}
 					setTimeout(function(){
 						startEnd(totalTime);
-					}, timerAfterAnswer * 2);
+					}, Math.min(timerAfterAnswer * 2, 2500));
 				}
 			}
 
@@ -1043,12 +827,13 @@
 								confettis = 3;
 							}
 						}
+						const scale = parseFloat(getComputedStyle(document.documentElement).fontSize) / 10;
 						const defaults = {
 						  spread: 180,
 						  ticks: 10,
-						  gravity: 7,
+						  gravity: 7 * scale,
 						  decay: 0.90,
-						  startVelocity: 30,
+						  startVelocity: 30 * scale,
 						  shapes: ["image"],
 						  origin: { y: 0.5, x: 0.5 },
 						};
@@ -1056,18 +841,18 @@
 							...defaults,
 							shapeOptions: { image: [{src: "star_yellow.png", width: 80, height: 80, }],},
 							particleCount: confettis,
-							scalar: 4,
+							scalar: 4 * scale,
 						});
 						confetti({
 							...defaults,
 							shapeOptions: { image: [{src: "star_green.png", width: 80, height: 80, }],},
 							particleCount: confettis,
-							scalar: 4,
+							scalar: 4 * scale,
 						});
 						endOfQuestion = true;
 						setTimeout(function(){
 							startNewQuestion();
-						}, timerAfterAnswer);
+						}, countGood < numberOfQuestions ? timerAfterAnswer : 500);
 					} else {
 						answerlist[i].answerStatus="numberCard numberCardOrange";
 						if (levelNUMBER < 99) { document.getElementById("divHint").className = "divHint margin35 divVisible"; }
